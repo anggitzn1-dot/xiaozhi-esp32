@@ -15,18 +15,10 @@ jobs:
       - name: Build Otto Robot Firmware
         run: |
           . $IDF_PATH/export.sh
-          export CONFIG=otto-robot
-          echo "CONFIG_BOARD_TYPE_OTTO_ROBOT=y" >> sdkconfig.defaults.esp32s3
-          echo "CONFIG_ESPTOOLPY_FLASHSIZE_16MB=y" >> sdkconfig.defaults.esp32s3
-          echo "CONFIG_PARTITION_TABLE_CUSTOM_FILENAME=\"partitions/v2/16m.csv\"" >> sdkconfig.defaults.esp32s3
-          echo "CONFIG_SPIRAM_MODE_OCT=y" >> sdkconfig.defaults.esp32s3
-          echo "CONFIG_HTTPD_WS_SUPPORT=y" >> sdkconfig.defaults.esp32s3
-          idf.py set-target esp32s3
-          idf.py build
-          esptool.py --chip esp32s3 merge_bin -o build/otto-robot-oled-merged.bin @build/flash_args
+          python3 scripts/build.py --board otto-robot
 
       - name: Upload Firmware Artifact
         uses: actions/upload-artifact@v4
         with:
           name: otto-robot-oled-firmware
-          path: build/otto-robot-oled-merged.bin
+          path: releases/*
