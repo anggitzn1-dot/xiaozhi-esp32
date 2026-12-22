@@ -15,7 +15,7 @@ jobs:
       - name: Build Otto Robot Firmware
         run: |
           . $IDF_PATH/export.sh
-          export IDF_COMPONENT_STORAGE_URL="https://espressif.com"
+          pip install -U idf-component-manager
           python3 scripts/build.py otto-robot --language id-ID --zip || (echo "=== STDERR ===" && cat build/log/idf_py_stderr_output_* && exit 1)
 
       - name: Upload Firmware Artifact
