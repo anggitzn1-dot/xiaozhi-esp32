@@ -15,6 +15,7 @@ jobs:
       - name: Build Otto Robot Firmware
         run: |
           . $IDF_PATH/export.sh
+          export CONFIG=otto-robot
           echo "CONFIG_BOARD_TYPE_OTTO_ROBOT=y" >> sdkconfig.defaults.esp32s3
           echo "CONFIG_ESPTOOLPY_FLASHSIZE_16MB=y" >> sdkconfig.defaults.esp32s3
           echo "CONFIG_PARTITION_TABLE_CUSTOM_FILENAME=\"partitions/v2/16m.csv\"" >> sdkconfig.defaults.esp32s3
@@ -29,4 +30,3 @@ jobs:
         with:
           name: otto-robot-oled-firmware
           path: build/otto-robot-oled-merged.bin
-
